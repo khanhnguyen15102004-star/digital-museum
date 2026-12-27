@@ -1,0 +1,38 @@
+# Chạy trong thư mục apps/rag: docker compose up -d --build
+name: museum-rag
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    restart: unless-stopped
+    volumes:
+      - qdrantdata:/qdrant/storage
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+  rag:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      CMS_BASE_URL: http://host.docker.internal:8080/api
+      CMS_PUBLIC_PATH: /public
+      QDRANT_URL: http://qdrant:6333
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ""
+      QDRANT_API_KEY: ""
+      PORT: 8090
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:8090:8090"
+    depends_on:
+      - qdrant
+      - redis
+
+volumes:
+  qdrantdata:

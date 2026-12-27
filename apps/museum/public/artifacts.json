@@ -1,0 +1,172 @@
+{
+    "title": "Danh sách 20 hiện vật CMS",
+    "note": "Các mục như đèn dầu, ba lô, bình tông và điện thoại quân sự là gợi ý trưng bày; nếu dùng ảnh hiện vật thật thì nên ghi nguồn và niên đại chính xác, tránh chú thích sai hiện vật lịch sử.",
+    "cover_image": [
+      "artifacts\34.jpg",
+      "artifacts\kccp.jpg",
+      "artifacts\kccm.jpg",
+      "artifacts\xetang.jpg"
+    ],
+    "zones": [
+      {
+        "id": "khang-chien-chong-phap",
+        "name": "Khu kháng chiến chống Pháp",
+        "period": "1946–1954",
+        "artifacts": [
+          {
+            "stt": 1,
+            "name": "Lời kêu gọi Toàn quốc kháng chiến",
+            "type": "DOCUMENT",
+            "description": "Văn kiện của Chủ tịch Hồ Chí Minh ngày 19/12/1946, kêu gọi toàn dân đứng lên kháng chiến chống thực dân Pháp.",
+            "cover_image": "aartifacts\Toanquockhangchien.jpg"
+          },
+          {
+            "stt": 2,
+            "name": "Bản đồ căn cứ địa Việt Bắc",
+            "type": "MAP",
+            "description": "Bản đồ giới thiệu căn cứ địa Việt Bắc, nơi đặt cơ quan đầu não kháng chiến và tổ chức lực lượng trong những năm đầu chống Pháp.",
+            "cover_image": "artifacts\bandocancudiavietbac.jpg"
+          },
+          {
+            
+              "stt": 3,
+              "name": "Xe đạp thồ chiến dịch Điện Biên Phủ",
+              "type": "OBJECT",
+              "description": "Phương tiện vận chuyển lương thực, đạn dược được cải tiến để chở hàng nặng trên các tuyến đường tiếp tế, góp phần quan trọng vào thắng lợi chiến dịch Điện Biên Phủ năm 1954.",
+              "cover_image": "artifacts\xedaptho.jpg"
+            
+          },
+          {
+            "stt": 4,
+            "name": "Ba lô dân công",
+            "type": "OBJECT",
+            "description": "Vật dụng gắn với lực lượng dân công vận chuyển lương thực, trang bị và hàng hóa phục vụ chiến trường.",
+            "cover_image": "artifacts\balodancong.webp"
+          },
+          {
+            
+              "stt": 5,
+              "name": "Pháo cao xạ 37mm trong chiến dịch Điện Biên Phủ",
+              "type": "MODEL",
+              "description": "Mô hình pháo cao xạ 37mm tái hiện lực lượng phòng không Việt Nam trong chiến dịch Điện Biên Phủ năm 1954, góp phần khống chế hoạt động tiếp tế đường không của đối phương.",
+              "cover_image": "artifacts\phaocaoxa.jpg"
+            
+          },
+          {
+            "stt": 6,
+            "name": "Sơ đồ chiến dịch Điện Biên Phủ",
+            "type": "MAP",
+            "description": "Sơ đồ khái quát các đợt tiến công và những vị trí trọng yếu của chiến dịch Điện Biên Phủ.",
+            "cover_image": "artifacts\sododienbienphu.jpg"
+          },
+          {
+            "stt": 7,
+            "name": "Mũ bộ đội Việt Minh",
+            "type": "OBJECT",
+            "description": "Hiện vật hoặc mô hình trang phục, quân trang tiêu biểu của người lính trong kháng chiến chống Pháp.",
+            "cover_image": "artifacts\mubodoi.webp"
+          },
+          {
+            "stt": 8,
+            "name": "Báo chí kháng chiến",
+            "type": "DOCUMENT",
+            "description": "Bản sao ấn phẩm báo chí trong vùng căn cứ, phản ánh vai trò tuyên truyền và truyền tải tin tức thời kháng chiến.",
+            "cover_image": "artifacts\baochikhangchien.jpg"
+          },
+          {
+            
+              "stt": 9,
+              "name": "Lá cờ Quyết chiến Quyết thắng tại Điện Biên Phủ",
+              "type": "OBJECT",
+              "description": "Mô hình lá cờ mang khẩu hiệu Quyết chiến Quyết thắng, biểu tượng tinh thần chiến đấu và chiến thắng của quân đội Việt Nam trong chiến dịch Điện Biên Phủ năm 1954.",
+              "ccover_image": "artifacts\cochienthang.jpg"
+            
+          },
+          {
+            "stt": 10,
+            "name": "Chiến thắng Điện Biên Phủ 7/5/1954",
+            "type": "IMAGE",
+            "description": "Ảnh tư liệu chiến thắng Điện Biên Phủ, dấu mốc kết thúc cuộc kháng chiến chống thực dân Pháp.",
+            "ccover_image": "artifacts\cochienthang.jpg"
+          }
+        ]
+      },
+      {
+        "id": "khang-chien-chong-my",
+        "name": "Khu kháng chiến chống Mỹ",
+        "period": "1959–1975",
+        "artifacts": [
+          {
+            "stt": 1,
+            "name": "Đường Trường Sơn – Đường Hồ Chí Minh",
+            "type": "MAP",
+            "description": "Bản đồ giới thiệu hệ thống tuyến vận tải chiến lược Trường Sơn phục vụ chi viện chiến trường miền Nam.",
+            "cover_image": "artifacts\DuongTruongSon65-68.jpg"
+          },
+          {
+            "stt": 2,
+            "name": "Mũ tai bèo chiến sĩ giải phóng",
+            "type": "OBJECT",
+            "description": "Hiện vật hoặc mô hình mũ tai bèo gắn với hình ảnh người chiến sĩ giải phóng trong chiến tranh Việt Nam.",
+            "cover_image": "artifacts\mutaibeo.jpg"
+          },
+          {
+            "stt": 3,
+            "name": "Bình tông và vật dụng hành quân",
+            "type": "OBJECT",
+            "description": "Bộ vật dụng cá nhân tái hiện điều kiện sinh hoạt, hành quân của chiến sĩ trên chiến trường.",
+            "cover_image": "artifacts\binhtongvavatdungjpg.jpg"
+          },
+          {
+            "stt": 4,
+            "name": "Điện thoại quân sự thời chiến",
+            "type": "OBJECT",
+            "description": "Thiết bị liên lạc minh họa công tác thông tin, chỉ huy và kết nối các đơn vị trong chiến tranh.",
+            "cover_image": "artifacts\dienthoai.jpg"
+          },
+          {
+            "stt": 5,
+            "name": "Mô hình hầm trú ẩn",
+            "type": "MODEL",
+            "description": "Mô hình hầm trú ẩn phản ánh cách người dân và lực lượng tại chỗ bảo vệ con người trước bom đạn.",
+            "cover_image": "artifacts\hamtruan.jpg"
+          },
+          {
+            "stt": 6,
+            "name": "Phong trào Đồng khởi 1959–1960",
+            "type": "DOCUMENT",
+            "description": "Ảnh và tư liệu giới thiệu phong trào Đồng khởi ở miền Nam, một bước phát triển quan trọng của cách mạng miền Nam.",
+            "cover_image": "artifacts\dongkhoi.jpg"
+          },
+          {
+            "stt": 7,
+            "name": "Bản đồ chiến trường miền Nam",
+            "type": "MAP",
+            "description": "Bản đồ khái quát các địa bàn chiến trường, căn cứ và khu vực hoạt động trong cuộc kháng chiến chống Mỹ.",
+            "cover_image": "artifacts\bando.jpg"
+          },
+          {
+            "stt": 8,
+            "name": "Chiến dịch Hồ Chí Minh tháng 4/1975",
+            "type": "DOCUMENT",
+            "description": "Tư liệu về chiến dịch Hồ Chí Minh, chiến dịch cuối cùng trong cuộc Tổng tiến công và nổi dậy mùa Xuân 1975.",
+            "cover_image": "artifacts\chiendichhcm.jpg"
+          },
+          {
+            "stt": 9,
+            "name": "Xe tăng tiến vào Dinh Độc Lập 30/4/1975",
+            "type": "IMAGE",
+            "description": "Ảnh tư liệu sự kiện xe tăng tiến vào Dinh Độc Lập, dấu mốc kết thúc chiến tranh và thống nhất đất nước.",
+            "cover_image": "artifacts\xetang.jpg"
+          },
+          {
+            "stt": 10,
+            "name": "Việt Nam thống nhất năm 1975",
+            "type": "MAP",
+            "description": "Bản đồ và tư liệu khái quát đất nước sau năm 1975, mở ra thời kỳ thống nhất và xây dựng đất nước.",
+            "cover_image": "artifacts\thongnhat.jpg"
+          }
+        ]
+      }
+    ]
+  }

@@ -848,6 +848,7 @@ paths:
         - { in: query, name: yearFrom, schema: { type: integer } }
         - { in: query, name: yearTo, schema: { type: integer } }
         - { in: query, name: collectionId, schema: { type: string } }
+        - { in: query, name: offset, schema: { type: integer, minimum: 0, default: 0 }, description: 'Page size is 100.' }
       responses:
         '200':
           description: Published results only.
@@ -863,7 +864,7 @@ paths:
       parameters:
         - { $ref: '#/components/parameters/ArtifactIdPath' }
         - { in: query, name: locale, schema: { type: string, enum: [vi, en] } }
-        - { in: query, name: channel, schema: { type: string } }
+        - { in: query, name: channel, schema: { type: string }, description: 'display counts an exhibition visit; index reads without counting a visit.' }
       responses:
         '200': { $ref: '#/components/responses/PublicDetail' }
   /media/{mediaId}/preview:
@@ -1156,6 +1157,8 @@ components:
       required: [artifactId, title, publicName, description]
       properties:
         artifactId: { type: string }
+        publicationId: { type: string, format: uuid }
+        publishedAt: { type: string, format: date-time }
         title: { type: string }
         publicName: { type: string }
         description: { type: string }

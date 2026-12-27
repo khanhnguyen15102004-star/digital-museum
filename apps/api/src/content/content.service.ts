@@ -217,10 +217,10 @@ export class ContentService {
     });
   }
 
-  async publicSearch(query: string, filters: { locale?: string; type?: string; period?: string; yearFrom?: number; yearTo?: number; collectionId?: string } = {}) {
+  async publicSearch(query: string, filters: { locale?: string; type?: string; period?: string; yearFrom?: number; yearTo?: number; collectionId?: string; offset?: number } = {}) {
     const search = `%${query.slice(0, 100)}%`;
     const locale = localeOf(filters.locale);
-    return this.prisma.$queryRaw`SELECT p.artifact_id AS "artifactId",r.title,r.public_name AS "publicName",r.description_text AS description,r.artifact_type AS "artifactType",r.metadata,r.locale,
+    return this.prisma.$queryRaw`SELECT p.artifact_id AS "artifactId",p.id AS "publicationId",p.published_at AS "publishedAt",r.title,r.public_name AS "publicName",r.description_text AS description,r.artifact_type AS "artifactType",r.metadata,r.locale,
       (SELECT '/api/public/media/' || m.id FROM revision_media rm JOIN media_files m ON m.id=rm.media_id WHERE rm.revision_id=r.id AND m.kind='IMAGE' AND m.status='READY' ORDER BY rm.display_order LIMIT 1) AS "coverUrl"
       FROM publications p JOIN artifact_revisions r ON r.id=p.revision_id JOIN artifacts a ON a.id=p.artifact_id
       WHERE p.status='PUBLISHED' AND a.deleted_at IS NULL AND r.locale=${locale}
@@ -230,14 +230,14 @@ export class ContentService {
       AND (${filters.yearFrom ?? null}::int IS NULL OR COALESCE((r.metadata->>'yearTo')::int,(r.metadata->>'yearFrom')::int)>=${filters.yearFrom ?? null}::int)
       AND (${filters.yearTo ?? null}::int IS NULL OR (r.metadata->>'yearFrom')::int<=${filters.yearTo ?? null}::int)
       AND (${filters.collectionId ?? null}::uuid IS NULL OR EXISTS(SELECT 1 FROM collection_artifacts ca JOIN collections c ON c.id=ca.collection_id WHERE ca.artifact_id=a.id AND c.id=${filters.collectionId ?? null}::uuid AND c.status='PUBLISHED'))
-      ORDER BY p.published_at DESC LIMIT 100`;
+      ORDER BY p.published_at DESC,p.artifact_id LIMIT 100 OFFSET ${filters.offset ?? 0}`;
   }
 
   async publicArtifact(input: string, language: string = 'vi', visit: 'VIEW' | 'QR' | 'DISPLAY' | false = 'VIEW') {
     const id = requiredUuid(input, 'artifactId');
     const locale = localeOf(language);
-    const rows = await this.prisma.$queryRaw<Array<{ artifactId: string; revisionId: string; title: string; publicName: string; description: string; artifactType: string }>>`
-      SELECT p.artifact_id AS "artifactId",r.id AS "revisionId",r.title,r.public_name AS "publicName",r.description_text AS description,r.artifact_type AS "artifactType",r.metadata,r.locale
+    const rows = await this.prisma.$queryRaw<Array<{ artifactId: string; publicationId: string; publishedAt: Date; revisionId: string; title: string; publicName: string; description: string; artifactType: string }>>`
+      SELECT p.artifact_id AS "artifactId",p.id AS "publicationId",p.published_at AS "publishedAt",r.id AS "revisionId",r.title,r.public_name AS "publicName",r.description_text AS description,r.artifact_type AS "artifactType",r.metadata,r.locale
       FROM publications p JOIN artifact_revisions r ON r.id=p.revision_id JOIN artifacts a ON a.id=p.artifact_id
       WHERE p.artifact_id=${id}::uuid AND p.status='PUBLISHED' AND a.deleted_at IS NULL AND r.locale=${locale} LIMIT 1`;
     if (!rows[0]) throw new NotFoundException('Public artifact not found');

@@ -1026,6 +1026,8 @@ export interface paths {
                     yearFrom?: number;
                     yearTo?: number;
                     collectionId?: string;
+                    /** @description Page size is 100. */
+                    offset?: number;
                 };
                 header?: never;
                 path?: never;
@@ -1065,6 +1067,7 @@ export interface paths {
             parameters: {
                 query?: {
                     locale?: "vi" | "en";
+                    /** @description display counts an exhibition visit; index reads without counting a visit. */
                     channel?: string;
                 };
                 header?: never;
@@ -1397,6 +1400,10 @@ export interface components {
         };
         PublicArtifact: {
             artifactId: string;
+            /** Format: uuid */
+            publicationId?: string;
+            /** Format: date-time */
+            publishedAt?: string;
             title: string;
             publicName: string;
             description: string;

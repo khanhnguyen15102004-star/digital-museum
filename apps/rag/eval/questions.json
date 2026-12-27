@@ -1,0 +1,36 @@
+[
+  {
+    "question": "Hiện vật này có nguồn gốc từ đâu?",
+    "expected_topics": [
+      "provenance",
+      "location"
+    ]
+  },
+  {
+    "question": "Hiện vật được sử dụng trong sự kiện lịch sử nào?",
+    "expected_topics": [
+      "event",
+      "period"
+    ]
+  },
+  {
+    "question": "Chất liệu và kích thước của hiện vật là gì?",
+    "expected_topics": [
+      "material",
+      "dimensions"
+    ]
+  },
+  {
+    "question": "Hiện vật có liên hệ với nhân vật lịch sử nào?",
+    "expected_topics": [
+      "historicalFigure"
+    ]
+  },
+  {
+    "question": "Hãy nêu ý nghĩa lịch sử dựa trên tư liệu được công bố.",
+    "expected_topics": [
+      "description",
+      "event"
+    ]
+  }
+]

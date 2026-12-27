@@ -6,6 +6,7 @@ import type { CSSProperties, FormEvent, ReactNode } from 'react'
 import { api, ApiError } from './lib/api'
 import type { Artifact, Catalog, Term, User, MuseumMetadata } from './lib/api'
 import { ContentPage } from './ContentPage'
+import { PosterPage } from './PosterPage'
 import { PublicPage } from './PublicPage'
 import { ResourcesPage } from './ResourcesPage'
 import { CollectionsPage } from './CollectionsPage'
@@ -571,6 +572,7 @@ function LoginScreen({
 // APP SHELL
 // ============================================================
 function App() {
+  if (/^\/public\/?$/.test(window.location.pathname) && !window.location.search) return <PosterPage />
   if (/^\/(public|qr|display)(\/|$)/.test(window.location.pathname)) return <PublicPage />
   return <AdminApp />
 }
