@@ -1,0 +1,35 @@
+.poster-stage { min-height: 100vh; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 12px; box-sizing: border-box; background: radial-gradient(circle at 50% 30%, #6b1512, #220605); }
+/* Khung 16:9 vừa màn hình; cỡ chữ co theo khung (cqw). */
+.poster-book { width: min(calc(100vw - 150px), calc((100vh - 24px) * 16 / 9)); aspect-ratio: 16 / 9; perspective: 2000px; container-type: inline-size; }
+.poster-page { position: relative; width: 100%; height: 100%; overflow: hidden; background: #fff center / cover no-repeat; color: #33221a; border-radius: 8px; box-shadow: 0 24px 60px #0008; transform-origin: left center; animation: poster-turn .6s ease-out; font-size: 1.35cqw; }
+.poster-page.from-left { transform-origin: right center; animation-name: poster-turn-back; }
+@keyframes poster-turn { from { transform: rotateY(-75deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes poster-turn-back { from { transform: rotateY(75deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .poster-page { animation: none; } }
+.poster-panel { position: absolute; box-sizing: border-box; overflow-y: auto; padding: 1.2em 1.4em; background: rgb(255 248 230 / .94); border: 2px solid #d9b463; border-radius: .8em; }
+.poster-panel.left { left: 2%; top: 18%; bottom: 3%; width: 32%; }
+.poster-panel.right { right: 2%; top: 50%; transform: translateY(-50%); max-height: 92%; width: 50%; }
+.poster-panel.middle { left: 26%; top: 50%; transform: translateY(-50%); max-height: 92%; width: 41%; }
+.poster-panel.top { left: 35%; right: 2%; top: 3%; height: 45%; }
+.poster-panel h1 { margin: 0 0 .5em; font-size: 1.7em; line-height: 1.2; text-align: center; color: #9e1b14; }
+.poster-panel h2 { margin: .6em 0 .4em; font-size: 1.05em; color: #9e1b14; border-bottom: 2px solid #b8934a; }
+.poster-lead { margin: 0; text-align: center; line-height: 1.45; }
+.poster-timeline { list-style: none; margin: .8em 0 0; padding: 0; line-height: 1.35; }
+.poster-timeline li { display: grid; grid-template-columns: 6.6em 1fr; gap: .7em; padding: .4em 0; border-top: 1px solid #d9c493; }
+.poster-timeline b { color: #9e1b14; }
+.poster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(6em, 1fr)); gap: .7em; }
+.poster-grid a { display: flex; flex-direction: column; gap: .3em; text-decoration: none; color: inherit; font-size: .85em; line-height: 1.25; text-align: center; }
+.poster-grid img, .poster-noimage { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid #b8934a; background: #e9dcba; }
+.poster-noimage { display: grid; place-items: center; }
+.poster-number { position: absolute; left: 1.2%; bottom: 1.8%; padding: .2em .8em; border-radius: 999px; background: #0008; color: #fff; }
+.poster-link { position: absolute; right: 2%; bottom: 3%; background: #9e1b14; color: #ffe7a8; padding: .8em 1.4em; border: 2px solid #ffe7a8; border-radius: 999px; text-decoration: none; font-weight: 700; box-shadow: 0 6px 18px #0007; }
+.poster-arrow { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 2px solid #d9b463; background: #4a0f0c; color: #ffe7a8; font-size: 30px; line-height: 1; cursor: pointer; }
+.poster-arrow:disabled { opacity: .25; cursor: default; }
+/* Điện thoại dựng dọc: khung cao hơn để chữ đọc được. */
+@media (max-aspect-ratio: 1 / 1) {
+  .poster-stage { gap: 4px; padding: 6px; }
+  .poster-book { width: calc(100vw - 88px); aspect-ratio: auto; height: calc(100vh - 12px); }
+  .poster-page { font-size: 13px; }
+  .poster-panel.left, .poster-panel.right, .poster-panel.middle, .poster-panel.top { inset: 4% 3% 12%; width: auto; height: auto; max-height: none; transform: none; }
+  .poster-arrow { width: 34px; height: 34px; font-size: 22px; }
+}
